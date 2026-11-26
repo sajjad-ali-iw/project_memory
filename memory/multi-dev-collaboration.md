@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+> **Update Nov 2026:** content is now edited on the live site (indexworld.net) and theme code goes through SHIP; see [[current-state-nov-2026]].
+
 **Decision (2026-06-24):** Move from single-user Local by Flywheel to a multi-developer Git + ChemiCloud setup.
 
 - **GitHub repo:** `indexworld-theme` (private) — theme folder only (`wp-content/themes/indexworld-blocks/`)

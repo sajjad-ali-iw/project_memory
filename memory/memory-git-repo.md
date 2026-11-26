@@ -26,3 +26,9 @@ Structure: `project_memory/memory/` holds `MEMORY.md` (index) + all the `<slug>.
 
 The repo-root `CLAUDE.md` "Persistent memory (in-repo)" section documents these rules so Claude
 follows them automatically.
+
+**Update 26 Nov 2026:** between 2 Oct and 26 Nov nothing was committed here, while the SEO and content
+work ran through Google Sheets and Claude project files. The 26 Nov commit brings the current rules
+in (see the "Current rules (Nov 2026)" block in `MEMORY.md`). Keep committing new rules here as well as
+in the Corrections tab. The repo is public: never commit sheet or doc IDs, device IDs, tokens, client
+staff names or sales-only pricing.

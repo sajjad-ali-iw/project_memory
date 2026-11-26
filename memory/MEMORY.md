@@ -1,5 +1,23 @@
 # Memory Index
 
+## ⭐ Current rules (Nov 2026): read these first, they win over older notes below
+
+- [Current state Nov 2026](current-state-nov-2026.md): live site, deploy routes, what was done Oct to Nov, what is in progress (ERP hub draft), open owner questions
+- [Owner rules: content and design](owner-rules-content-and-design.md): design is final, preview first, locked is not frozen, no repetition, fix smartly, fully done, live only after the 390/1366 check
+- [Fact rules](fact-rules.md): the only numbers and claims allowed (24 Nov 2026: "50+ Odoo professionals", "5.0 on Clutch", no Elite, no Sage, no certified) and the never-print list
+- [Live edit method](live-edit-method.md): connector dry run, browser REST save with hash checks and reverse hunks, purge, signed-out check; traps (cache-bust query vars, max 5 uncached reads)
+- [Parent page rebuild recipe](parent-page-rebuild-recipe.md): the /odoo-partner/ method for every category hub (definition, compare table, questions table, reviews, cost, trimmed FAQ), draft first
+- [Records: five per change](records-five-per-change.md): Change log, Live changes, page tab fix row, Handoff, Runs/Corrections (Google Sheets) and the row-writing traps
+- [Visible FAQ schema filter](visible-faq-schema-filter.md): FAQPage built from the visible FAQ for pages in `$pages` (inc/rank-math-schema.php); inline JSON-LD is stripped
+- [Redirects in theme](redirects-in-theme.md): `$ix_canon` map in functions.php; Redirection plugin inactive; 19 Nov additions
+- [Contact form enquiry preselect](contact-form-enquiry-preselect.md): `/contact-us/?enquiry=<slug>#contact-form`
+- [Inline script "<" gotcha](inline-script-no-lt-gotcha.md): "<" in an inline pattern script breaks every later "&&"
+- [Main stylesheet never async](main-stylesheet-never-async.md): components.css stays render-blocking; cold-load check after every SHIP
+- [Phone check at 390 px](phone-check-390-iframe.md): same-origin iframe method and what to measure
+- [SHIP queue rules](ship-queue-rules.md): updated Nov 2026 (owner runs SHIP, line endings, unique finds, no tokens in remotes)
+
+## Earlier notes (June to Oct 2026, build and service-page phase)
+
 - [Industry page standardisation](industry-page-standardisation.md) — ⭐ 2026-08-25: all 16 industry heroes on `ix-ihero--svc` (a MODIFIER, never swap industry pages to ix-srv-hero) + measured button-label widths that fit one mobile row; the ix-iwhat "one screen" rule (3 paragraphs, ~1,100–1,450 chars) and why one MOBILE screen is impossible; what to cut first (cross-page boilerplate, same-page triplication) and what never to cut
 - [Odoo service page recipe](odoo-service-page-recipe.md) — ⭐ THE repeatable Odoo-page treatment (component swaps ix-ihero→ix-srv-hero, ix-ihow→ix-srv-process, trust bar, why-cards), copy rules (say what the service does, check claims vs pricing tiers, keep it short), internal-linking targets and layout gotchas. Read before starting the next Odoo page.
 - [PENDING: erp-migration imagery](pending-erp-migration-imagery.md) — 15 images specced and slots measured for /erp-migration/ but NOT generated (generation server dropped 2026-08-18); owner wants BRIGHT like erp-consultant; includes the per-section table, the copy to illustrate, and which files are borrowed from other pages
@@ -14,7 +32,7 @@
 - [Image approval preview method](image-approval-preview-method.md) — 2026-08-07: history of how the approval-preview method evolved (Browser-pane → markdown links → SendUserFile); superseded by image-icon-workflow.md for current practice
 - [Image library log](image-library-log.md) — 2026-08-07: running table of photos/icons added or reused across service-page image-replacement passes (rescue, training, hire-dev, audit, erp-consultant, integration-services), by Library ID/filename/page/section — check before sourcing a new photo
 - [Story carousels + Switch sections](story-carousels-and-switch-sections.md) — ix-re-life story layer + ix-restack "Five Tools Today"; ⚠️ REVERSED 2026-08-25: industry story cards are inert `<div>`s and must NOT be re-linked (case-study carousels keep their links); the link-affordance contract (arrow + cursor + zoom all key off `a.ix-iccar__media`); integration-card restyle FROZEN (v1 live but owner dislikes, v2 drafted awaiting go); heading/copy changes gated by SEO Audits/SITE-CHANGELOG.md
-- [SHIP queue rules](ship-queue-rules.md) — 2026-07-30: no quotes in queue message (PS 5.1 commit breakage), prefer self-extinguishing finds (surviving finds double-apply on re-run), content entries overwrite whole files unchecked
+- [SHIP queue rules](ship-queue-rules.md) — (also listed above, updated Nov 2026) 2026-07-30: no quotes in queue message (PS 5.1 commit breakage), prefer self-extinguishing finds (surviving finds double-apply on re-run), content entries overwrite whole files unchecked
 - [LiteSpeed purge + edge cache](litespeed-purge-and-edge-cache.md) — 2026-07-30: working purge = admin-bar node fetch (dashboard scraping 404s); ⚠️ CUTOVER-CRITICAL: a Jul-25 stale page copy survived days of Purge Alls on one network path (CDN edge suspected — confirm QUIC.cloud state + purge-to-edge before launch)
 - [Logo & image workflow](logo-and-image-workflow.md) — LOGO-specific rule that image-icon-workflow does NOT cover: owner supplies brand logos (never source them off the web), upload to PRELIVE Library first, then wire prelive URLs into local (2026-07-30). ✅ push conflict RESOLVED 2026-08-15 — owner's call: **Claude commits + pushes theme code** (fetch/diff-check first); owner still does the LiteSpeed Purge All
 - [Support page scope](support-page-scope-ongoing-support.md) — /support/ (id 361) sells ONGOING unlimited support & maintenance (monthly, post-go-live), NOT implementation or its cost; 2 FAQ items still mis-scoped to implementation; reordered explain→price + removed flat-vs-hourly section 2026-07-13
@@ -22,8 +40,8 @@
 - [Manufacturing Industry page](manufacturing-industry-page.md) — /manufacturing-industry/ (prelive id 805) live 2026-07-10, slug renamed from supply-chain-manufacturing via wp_update_seo_meta; old-slug 301 staged in functions.php $ix_canon, NOT yet deployed
 - [Overhaul 2026-07-02](overhaul-2026-07-02.md) — services tabs content + branded imagery set (OLD IMAGE FILENAMES DELETED — see file), About footprint section, 404→302 fallbacks for unbuilt industry pages, footer card hover animation; WP-side leftovers listed
 - [Memory git repo](memory-git-repo.md) — memory now lives in committed project_memory/ repo (synced via git); write new memory here, not the hidden path
-- [Build scope plan](build-scope-plan.md) — homepage + Contact Us + About Us all DONE (2026-06-21) → STOP & wait for next instruction
-- [Working style: beginner pacing](working-style-beginner-pacing.md) — guide one tiny step at a time; pixel-perfect to staging
+- [Build scope plan](build-scope-plan.md) — HISTORICAL (build phase over). homepage + Contact Us + About Us all DONE (2026-06-21) → STOP & wait for next instruction
+- [Working style: beginner pacing](working-style-beginner-pacing.md) — PARTLY HISTORICAL (staging is no longer the reference). guide one tiny step at a time; pixel-perfect to staging
 - [Fonts sourced from staging](fonts-sourced-from-staging.md) — happy font + AlmadenSans, fetched over HTTP from staging
 - [Logo variants](logo-variants.md) — dark logo live on white header; white logo reserved for colored home hero
 - [Header mega-menu port](header-megamenu-port.md) — how the mega-menu was rebuilt; template-part Reset gotcha (hover-image optimize + mobile nav now DONE via WebP migration + mobile drawer)

@@ -7,6 +7,8 @@ metadata:
   originSessionId: fc65fed4-f70a-454e-8557-0e1b35d9522e
 ---
 
+> **Historical (June 2026).** The build phase is over; see [[current-state-nov-2026]].
+
 User-set build sequence (2026-06-20). Build in THIS order, then STOP and wait for explicit instructions — do NOT auto-continue to more pages:
 
 1. **Finish the homepage** — DONE. All sections built, incl. the real FOOTER (pixel-matched to staging 2026-06-21, see [[footer-build]]). Image localization/optimization + mobile QA are deferred polish, not blockers.

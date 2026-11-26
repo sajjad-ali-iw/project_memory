@@ -16,4 +16,17 @@ Rules for anyone queueing edits in `SHIP-CHANGES.json` (applied by SHIP.bat → 
 
 4. Sequential entries may anchor on text a previous entry inserts — the loop applies in order on the same tree — but a pristine-file anchor is safer if the batch could ever be re-run partially.
 
+## Added Nov 2026
+
+5. **Who runs it:** Claude queues; the owner runs `SHIP.bat` (pull with stash protection, apply the
+   queue, check new patterns and bump the Version, commit, push to `main`, auto-deploy). After it
+   says DONE: wait about 3 minutes, purge, then do the signed-out check at 390 and 1366 px yourself.
+   Until that check passes the change is "queued", not live.
+6. `SHIP-CHANGES.json` uses LF line endings, but theme files are mostly CRLF (some mixed): a multi-line
+   `find` must use the target file's own line endings, so copy it from the file bytes and simulate every find (exactly one match) before
+   queueing. Use `git --no-optional-locks` for reads from a Claude session; SHIP clears stale (also
+   hidden) lock files.
+7. Each `find` is replaced everywhere it matches, so it must be unique in its file.
+8. Never put a token in the git remote URL. Pushing uses the pusher's own credentials.
+
 Related: [[multi-dev-collaboration]], [[home-trust-deck-and-wwd-bento]].

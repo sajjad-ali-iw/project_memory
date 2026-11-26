@@ -10,7 +10,7 @@ project_memory/
 ├── README.md                 ← this file
 ├── CLAUDE.md                 ← copy of project instructions (live copy is at the repo root)
 ├── COMPONENTS.md             ← copy of the component catalog (live copy in the theme's docs/)
-├── INDEXWORLD_HANDOFF.md     ← project handoff doc
+├── INDEXWORLD_HANDOFF.md     ← June 2026 build handoff (historical; see memory/current-state-nov-2026.md)
 └── memory/                   ← MEMORY.md (the index) + all the memory files  ← THE memory
 ```
 
@@ -34,3 +34,9 @@ The `memory/` subfolder is the important one — `MEMORY.md` is the index, and e
 - One fact per file. Update an existing file rather than creating a duplicate.
 - Always update `MEMORY.md` when you add/rename/remove a memory file.
 - Treat memory edits like code: review them in pull requests if you want quality control.
+
+## Last full update
+
+26 Nov 2026: CLAUDE.md rewritten for the live-site phase, and the Oct to Nov 2026 rules added to
+`memory/` (see the "Current rules (Nov 2026)" block at the top of `MEMORY.md`). This repo is public:
+never commit sheet or document IDs, device IDs, tokens, client staff names or sales-only pricing.
